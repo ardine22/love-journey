@@ -89,10 +89,11 @@
     <section id="video" class="section-container">
         <h2 class="section-title">Lagu Buat Bubu</h2>
         <p class="section-subtitle">Ardn nyanyiin ini khusus buat kamu, dengerin yaa...</p>
-        <div class="video-wrapper" style="width: 100%; max-width: 800px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background-color: #000;">
+        <div class="video-wrapper"
+            style="width: 100%; max-width: 800px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background-color: #000;">
             <!-- Ganti src="videos/video-kita.mp4" sesuai dengan nama video yang kamu taruh di folder videos -->
             <video width="100%" controls style="display: block;">
-                <source src="videos/video-kita.mp4" type="video/mp4">
+                <source src="images/vidio.mp4" type="video/mp4">
                 Maaf, browsermu tidak mendukung pemutaran video.
             </video>
         </div>
@@ -119,7 +120,7 @@
             <img src="images/foto2.jpeg" alt="Gallery 2" class="gallery-img">
 
             <!-- Foto 3 (Bisa foto kotak/abstrak) -->
-            <img src="images/foto3.jpg" alt="Gallery 3" class="gallery-img">
+            <img src="images/foto3.JPG" alt="Gallery 3" class="gallery-img">
 
             <!-- Foto 4 (Bisa foto portrait/detail) -->
             <img src="images/foto4.jpg" alt="Gallery 4" class="gallery-img">
@@ -163,10 +164,13 @@
                     <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i></button>
                 </form>
             </div>
-            
+
             <!-- Tempat menampilkan pesan yang diambil dari database -->
-            <div id="messages-container" style="margin-top: 4rem; text-align: left; border-top: 1px dashed #e0e0e0; padding-top: 2rem;">
-                <h3 style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.3rem; margin-bottom: 1.5rem;">Balasan dari Bubu:</h3>
+            <div id="messages-container"
+                style="margin-top: 4rem; text-align: left; border-top: 1px dashed #e0e0e0; padding-top: 2rem;">
+                <h3
+                    style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.3rem; margin-bottom: 1.5rem;">
+                    Balasan dari Bubu:</h3>
                 <div id="messages-list">
                     <p style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">Memuat pesan...</p>
                 </div>
@@ -191,18 +195,18 @@
             .then(data => {
                 const list = document.getElementById('messages-list');
                 list.innerHTML = ''; // Hapus tulisan "Memuat pesan..."
-                
+
                 if (data.length === 0) {
                     list.innerHTML = '<p style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">Belum ada pesan, yuk kirim pesan pertama!</p>';
                     return;
                 }
-                
+
                 data.forEach(msg => {
                     // Membuat format tanggal yang rapi
                     const dateObj = new Date(msg.created_at);
                     const options = { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
                     const dateStr = dateObj.toLocaleDateString('id-ID', options);
-                    
+
                     const div = document.createElement('div');
                     div.style.background = 'var(--bg-color)';
                     div.style.padding = '1.2rem';
@@ -210,7 +214,7 @@
                     div.style.marginBottom = '1rem';
                     div.style.borderLeft = '4px solid var(--primary-color)';
                     div.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
-                    
+
                     div.innerHTML = `
                         <p style="font-size: 0.75rem; color: #999; margin-bottom: 0.5rem; font-weight: 500;">${dateStr}</p>
                         <p style="font-size: 0.95rem; color: var(--text-dark); margin: 0; line-height: 1.5;">${msg.message_text}</p>
